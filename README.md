@@ -1,10 +1,10 @@
-
 # EyeROV Equipment Tracker
 
-A full-stack web application to manage and monitor equipment with real-time updates using WebSockets.
+A full-stack web application for managing equipment. It allows users to add, view, edit, and delete equipment records. Changes are shared live across multiple browser tabs using WebSockets.
 
 ## Features
 
+- User login with JWT authentication.
 - Add new equipment.
 - View all equipment.
 - Edit equipment details.
@@ -13,23 +13,19 @@ A full-stack web application to manage and monitor equipment with real-time upda
   - Available
   - In Use
   - Maintenance
-- JWT-based user authentication.
-- Login and logout functionality.
-- Protected REST API endpoints.
 - Real-time updates across multiple browser tabs using WebSockets.
-- Responsive React user interface.
+- Protected API endpoints.
+- Responsive user interface.
 
-## Technologies Used
+## Technology Stack
 
-### Frontend
-- React.js
+**Frontend**
+- React
 - Vite
-- JavaScript
-- HTML5
-- CSS3
 - Axios
+- CSS
 
-### Backend
+**Backend**
 - Python
 - Django
 - Django REST Framework
@@ -37,8 +33,11 @@ A full-stack web application to manage and monitor equipment with real-time upda
 - Daphne
 - Simple JWT
 
-### Database
+**Database**
 - SQLite
+
+**Real-time communication**
+- WebSockets
 
 ## Project Structure
 
@@ -46,21 +45,20 @@ A full-stack web application to manage and monitor equipment with real-time upda
 EyeROV_Equipment_Tracker/
 │
 ├── backend/
-│   ├── config/
 │   ├── accounts/
+│   ├── config/
 │   ├── equipment/
+│   ├── venv/
 │   ├── manage.py
-│   └── db.sqlite3
+│   └── requirements.txt
 │
 ├── frontend/
 │   ├── public/
 │   ├── src/
-│   │   ├── App.jsx
-│   │   ├── App.css
-│   │   └── main.jsx
 │   ├── package.json
 │   └── vite.config.js
 │
+├── .gitignore
 └── README.md
 ```
 
@@ -68,47 +66,50 @@ EyeROV_Equipment_Tracker/
 
 ### Prerequisites
 
-Install the following:
-
 - Python 3.14 or compatible version
 - Node.js and npm
-- Visual Studio Code
+- Git
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd EyeROV_Equipment_Tracker
+git clone https://github.com/Renusree-sri/EyeROV-Equipment-Tracker.git
+cd EyeROV-Equipment-Tracker
 ```
 
 ### 2. Backend Setup
 
-Open a terminal:
+Open a terminal in the project folder.
 
 ```bash
 cd backend
+```
+
+Create a virtual environment:
+
+```bash
 python -m venv venv
 ```
 
-Activate the virtual environment on Windows:
+Activate it on Windows:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-Install the required packages:
+Install dependencies:
 
 ```bash
-pip install django djangorestframework channels daphne django-cors-headers djangorestframework-simplejwt
+pip install -r requirements.txt
 ```
 
-Run database migrations:
+Apply database migrations:
 
 ```bash
 python manage.py migrate
 ```
 
-Create a superuser:
+Create an administrator account:
 
 ```bash
 python manage.py createsuperuser
@@ -120,71 +121,79 @@ Start the backend server:
 daphne -p 8000 config.asgi:application
 ```
 
-Backend URL:
+Backend runs at:
 
 http://127.0.0.1:8000/
 
 ### 3. Frontend Setup
 
-Open another terminal:
+Open another terminal in the project folder.
 
 ```bash
 cd frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
-npm install axios
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-Frontend URL:
+Frontend runs at:
 
 http://localhost:5173/
 
-Log in using the Django superuser credentials created during backend setup.
+## Login
+
+Use the Django administrator username and password created with the `createsuperuser` command to log in.
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | /api/token/ | User login |
-| POST | /api/token/refresh/ | Refresh access token |
-| GET | /api/equipment/ | List equipment |
-| POST | /api/equipment/ | Add equipment |
-| GET | /api/equipment/{id}/ | Retrieve equipment |
-| PUT | /api/equipment/{id}/ | Update equipment |
-| PATCH | /api/equipment/{id}/ | Partially update equipment |
-| DELETE | /api/equipment/{id}/ | Delete equipment |
+| POST | `/api/token/` | Obtain JWT tokens |
+| POST | `/api/token/refresh/` | Refresh access token |
+| GET | `/api/equipment/` | List equipment |
+| POST | `/api/equipment/` | Add equipment |
+| GET | `/api/equipment/{id}/` | Retrieve equipment |
+| PUT | `/api/equipment/{id}/` | Update equipment |
+| PATCH | `/api/equipment/{id}/` | Partially update equipment |
+| DELETE | `/api/equipment/{id}/` | Delete equipment |
 
 Equipment API endpoints require JWT authentication.
 
 ## WebSocket
 
-WebSocket URL:
+WebSocket endpoint:
 
 ```text
-ws://127.0.0.1:8000/ws/equipment/?token=ACCESS_TOKEN
+ws://127.0.0.1:8000/ws/equipment/
 ```
 
-When equipment is created, updated, or deleted, the backend broadcasts an event to connected users.
+The application uses Django Channels to broadcast equipment changes. When equipment is added, updated, or deleted, connected browser tabs receive the update automatically without refreshing the page.
 
-All authenticated frontend tabs automatically refresh their equipment lists when an update is received.
+## How to Test Real-Time Updates
 
-## Equipment Status Options
-
-- Available
-- In Use
-- Maintenance
-
-## Database
-
-SQLite is used to store equipment information and user accounts.
+1. Start the backend and frontend servers.
+2. Open the application in two browser tabs.
+3. Log in using the same administrator account.
+4. Add or update equipment in the first tab.
+5. Check the second tab.
+6. The equipment list should update automatically.
 
 ## Future Improvements
 
-- Docker and Docker Compose deployment.
+- Docker deployment.
 - Improved user roles and permissions.
-- Production deployment.
-- Automated testing.
+- Token refresh handling.
+- Production database configuration.
 
-## Author
+## GitHub Repository
 
-Developed as part of the EyeROV Full-Stack Equipment Tracker assignment.
+https://github.com/Renusree-sri/EyeROV-Equipment-Tracker
