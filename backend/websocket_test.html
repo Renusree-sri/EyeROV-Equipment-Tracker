@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Test</title>
+</head>
+<body>
+    <h2>Equipment WebSocket Test</h2>
+
+    <p id="status">Connecting...</p>
+
+    <ul id="messages"></ul>
+
+    <script>
+        const socket = new WebSocket(
+            "ws://127.0.0.1:8000/ws/equipment/"
+        );
+
+        const status = document.getElementById("status");
+        const messages = document.getElementById("messages");
+
+        socket.onopen = function () {
+            status.textContent = "WebSocket Connected Successfully!";
+        };
+
+        socket.onmessage = function (event) {
+            const item = document.createElement("li");
+            item.textContent = event.data;
+            messages.appendChild(item);
+        };
+
+        socket.onerror = function () {
+            status.textContent = "WebSocket Connection Error";
+        };
+
+        socket.onclose = function () {
+            console.log("WebSocket Disconnected");
+        };
+    </script>
+</body>
+</html>
